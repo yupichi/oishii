@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>福岡の美味しい店マップ | 후쿠오카 맛집 지도</title>
+
+  <!-- フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header-inner">
+
+      <h1 class="site-title">
+        <span class="title-emoji">🍜</span>
+        <span id="site-title-text">福岡の美味しい店マップ</span>
+      </h1>
+
+      <p class="site-subtitle" id="site-subtitle-text">
+        天神・博多・中洲のおすすめグルメを地図で紹介！
+      </p>
+
+      <!-- 言語切り替え -->
+      <div class="lang-switch">
+        <button id="btn-ja" class="lang-btn active" type="button" onclick="setLang('ja')">
+          🇯🇵 日本語
+        </button>
+
+        <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko')">
+          🇰🇷 한국어
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+
+    <!-- 地図セクション -->
+    <section class="map-section">
+
+      <div class="section-heading">
+        <span class="section-icon">🗺️</span>
+        <div>
+          <h2 id="map-title">福岡グルメマップ</h2>
+          <p id="map-description">地図から気になるお店を探してみよう！</p>
+        </div>
+      </div>
+
+      <!-- 地図操作 -->
+      <div class="map-toolbar">
+
+        <button id="locate-btn" class="map-control-btn" type="button">
+          📍 <span id="locate-text">現在地</span>
+        </button>
+
+        <button id="reset-map-btn" class="map-control-btn" type="button">
+          ↗ <span id="reset-text">全体表示</span>
+        </button>
+
+      </div>
+
+      <!-- 地図 -->
+      <div id="map"></div>
+
+      <p class="map-hint" id="map-hint-text">
+        📌 ピンを押すとお店の情報が表示されます
+      </p>
+
+    </section>
+
+    <!-- 検索セクション -->
+    <section class="search-section">
+
+      <h2 id="search-title">🔍 お店を検索</h2>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+
+        <input
+          type="search"
+          id="shop-search"
+          placeholder="店名・料理名・エリアで検索"
+          autocomplete="off"
+        >
+
+        <button id="clear-search" type="button" aria-label="検索をクリア">
+          ×
+        </button>
+      </div>
+
+    </section>
+
+    <!-- カテゴリー -->
+    <section class="category-section">
+
+      <h2 id="category-title">カテゴリーから探す</h2>
+
+      <div class="category-filter" id="category-filter">
+      </div>
+
+      <p class="result-count" id="result-count"></p>
+
+    </section>
+
+    <!-- お店一覧 -->
+    <section class="shop-section">
+
+      <div class="shop-section-heading">
+        <h2 id="shop-list-title">おすすめのお店</h2>
+        <span id="shop-list-subtitle">MAP & GOURMET</span>
+      </div>
+
+      <main class="shop-list" id="shop-list">
+      </main>
+
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <p id="footer-text">
+      福岡グルメを楽しんでね！ 맛있게 드세요!
+    </p>
+
+    <small>FUKUOKA GOURMET MAP</small>
+  </footer>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
